@@ -8,11 +8,13 @@ const { menuLanguage } = require('./kit/menu-language');
 const { t: translate } = require('./kit/i18n');
 const { driveProfiles } = require('./kit/drive-profile');
 // what each driving mode keeps of its own (Sport: the settings themselves; Comfort: its own copy)
-const PROFILE = { keys: ['hud', 'hudLayout', 'hudX', 'hudY', 'hudSize', 'cluster', 'clusterLayout', 'clusterX', 'clusterY',
-    'clusterSize', 'cold', 'coldSize', 'coldX', 'coldY'], enables: ['hud', 'cluster', 'cold'] };
+const PROFILE = { veil: true, keys: ['hudMode', 'clusterMode', 'hud', 'hudLayout', 'hudX', 'hudY', 'hudSize', 'cluster', 'clusterLayout', 'clusterX', 'clusterY',
+    'clusterSize', 'cold', 'coldSize', 'coldX', 'coldY'], enables: ['hud', 'cluster', 'cold'],
+    cluster: ['clusterMode', 'cluster', 'clusterLayout', 'clusterX', 'clusterY', 'clusterSize', 'cold', 'coldSize', 'coldX', 'coldY'] };
 const { ReadOnlyDiag } = require('./kit/readonly-diag');
 const { watchRetry } = require('./kit/watch-retry');
-const { ClusterRender } = require('./cluster_render_client');
+const { withFade } = require('./kit/fade-render');
+const ClusterRender = withFade(require('./cluster_render_client').ClusterRender);
 const { Temperatures, SENSORS, decode } = require('./temperature');
 const { WIDTH: ICON_W, HEIGHT: ICON_H, SCALE: ICON_SCALE, renderColdIcon } = require('./cold-icon');
 
@@ -30,8 +32,20 @@ const LAYOUTS = {
     vertical: { w: 104, h: 168, dx: 0, dy: 56 },
 };
 const LAYOUT_KEYS = Object.keys(LAYOUTS);
+const LOOKS = ['arc', 'numbers'];
+// the arc: three thin stripes in the M colours, growing together
+const ARC = { r: 28, stripe: 2.1, pitch: 2.7, from: -120, to: 120, colors: ['#5aaaf0', '#4466c8', '#ee4352'], track: [96, 106, 114, 95] };
 const SCALE = 2;
+const COLD = '#68caff', WARM = '#ffffff', HOT = '#ff3b30', UNIT = '#a3adb2';
 const SIZES = [70, 80, 90, 100, 110, 120, 130];
+
+const MODES = ['warm', 'always'];
+
+/** Does this display keep the temperatures once warm? One choice each; an older version's common one until then. */
+function keeps(settings, key) {
+    const own = settings.get(key + 'Mode');
+    return (MODES.includes(own) ? own : settings.get('mode')) === 'always';
+}
 
 function layoutOf(settings, key) {
     return settings.get(key + 'Layout') === 'vertical' ? 'vertical' : 'horizontal';
@@ -51,19 +65,41 @@ function placeCold(settings) {
     return place(settings, COLD_TARGET, { w: ICON_W, h: ICON_H });
 }
 
-function renderCard(readings, romanian, layout = LAYOUTS.horizontal) {
+function drawArc(cv, label, text, x, y, part, hot) {
+    const { r, stripe, pitch, from, to, colors, track } = ARC, style = { align: 'center', font: 'bold', literal: true };
+    if (hot) cv.arc(x, y, r - 2 * pitch - stripe, r, from, to, HOT);
+    else colors.forEach((color, index) => {
+        const outer = r - index * pitch;
+        cv.arc(x, y, outer - stripe, outer, from, to, track);
+        if (part > 0) cv.arc(x, y, outer - stripe, outer, from, from + (to - from) * part, color);
+    });
+    cv.text(text, x, y + 7.5, 18, '#102136', style);
+    cv.text(text, x, y + 6, 18, hot ? HOT : WARM, style);
+    cv.text('°', x + cv.textWidth(text, 18, style) / 2 + 1, y + 6, 17, hot ? HOT : UNIT, { font: 'light', literal: true });
+    cv.text(label, x, y + 24, 9, '#172435', style);
+    cv.text(label, x, y + 23, 9, hot ? HOT : UNIT, style);
+}
+
+function renderCard(readings, romanian, layout = LAYOUTS.horizontal, look = 'numbers') {
     const { w, h, dx, dy } = layout;
     const cv = new ScaledCanvas(w, h, SCALE).clear();
     const style = { align: 'center', font: 'bold', literal: true };
-    readings.forEach(({ sensor, value }, index) => {
+    readings.forEach(({ sensor, value, hot, warm }, index) => {
         const offset = index - (readings.length - 1) / 2;
         const x = w / 2 + offset * dx, y = (h - 56) / 2 + offset * dy;
         const label = romanian ? sensor.label[1] : translate(sensor.label[0]);
+        // how far it has warmed up; full and red when too hot
+        const part = hot ? 1 : Math.max(0, Math.min(1, value / warm));
+        if (look === 'arc') { drawArc(cv, label, String(Math.round(value)), x, y + 29, part, hot); return; }
         cv.text(label, x, y + 15, 12, '#172435', style);
-        cv.text(label, x, y + 14, 12, '#f3f7fd', style);
-        const text = Math.round(value) + '°';
-        cv.text(text, x, y + 45, 28, '#102136', style);
-        cv.text(text, x, y + 43, 28, '#68caff', style);
+        cv.text(label, x, y + 14, 12, hot ? HOT : '#f3f7fd', style);
+        const text = String(Math.round(value)), color = hot ? HOT : value < warm ? COLD : WARM;
+        cv.text(text, x, y + 43, 28, '#102136', style);
+        cv.text(text, x, y + 41, 28, color, style);
+        cv.text('°', x + cv.textWidth(text, 28, style) / 2 + 1, y + 41, 26, hot ? HOT : UNIT, { font: 'light', literal: true });
+        const bar = 46;
+        cv.fillRect(x - bar / 2, y + 48, bar, 2, [163, 173, 178, 90]);
+        cv.fillRect(x - bar / 2, y + 48, bar * part, 2, color);
     });
     const pixels = cv.canvas.d;
     return Buffer.from(pixels.buffer, pixels.byteOffset, pixels.byteLength);
@@ -78,6 +114,8 @@ function background(ctx) {
     const preview = displayPreview(signals, log, () => ready && !stopped, draw);
     const active = () => ready && (settings.get('hud') || settings.get('cluster'));
 
+    const always = () => Object.values(TARGETS).some(({ key }) => settings.get(key) && keeps(settings, key));
+
     const monitor = () => active() || (ready && settings.get('cold'));
 
     function close() {
@@ -89,9 +127,14 @@ function background(ctx) {
     function draw() {
         if (stopped) return;
         const sample = preview.current(), now = Date.now();
+        const demo = sample === 'hot' ? 'hot' : !!sample;
         const cold = sample === 'cold' || (!sample && ready && settings.get('cold') && readings.engineCold(settings, now));
-        const values = sample === 'cold' || (!active() && !sample) ? [] : readings.visible(settings, now, !!sample);
-        if (!values.length && !cold) { close(); return; }
+        const shown = new Map(Object.entries(TARGETS).map(([surface, { key }]) => {
+            const wanted = sample ? sample === surface || sample === 'hot' && (settings.get(key) || surface === 'hud' && !settings.get('cluster')) :
+                active() && settings.get(key);
+            return [surface, wanted ? readings.visible(settings, now, demo, keeps(settings, key)) : []];
+        }));
+        if (![...shown.values()].some(values => values.length) && !cold) { close(); return; }
         if (!client) {
             const current = client = new ClusterRender('drive_temps');
             current.on('ready', () => { if (client === current) { connected = true; draw(); } });
@@ -99,13 +142,17 @@ function background(ctx) {
             current.connect();
         }
         if (!connected) return;
+        if (client.veil) client.veil(!sample && settings.veiled());
         const romanian = settings.get('menuLanguage') === 'ro';
-        const key = JSON.stringify([romanian, values.map(item => [item.sensor.id, Math.round(item.value)])]);
+        const look = settings.get('look') === 'numbers' ? 'numbers' : 'arc';
         const textures = new Map();
         for (const [surface, target] of Object.entries(TARGETS)) {
             let layer = layers.get(surface);
+            const values = shown.get(surface);
+            const key = JSON.stringify([romanian, look, values.map(item => [item.sensor.id, Math.round(item.value), item.hot, item.warm])]);
+            const alarm = values.filter(item => item.hot).map(item => item.sensor.id).join();
             const offered = client.targets.split(',').includes(surface + ':' + target.w + 'x' + target.h);
-            if (!offered || !values.length || !(sample ? sample === surface : settings.get(target.key))) {
+            if (!offered || !values.length) {
                 if (layer) { client.drop(layer.ref); layers.delete(surface); }
                 continue;
             }
@@ -126,9 +173,12 @@ function background(ctx) {
                 layer.at = at;
             }
             if (key !== layer.key) {
-                if (!textures.has(layoutKey)) textures.set(layoutKey, renderCard(values, romanian, layout));
-                if (client.pixels(layer.ref, null, textures.get(layoutKey))) layer.key = key;
+                const texture = layoutKey + key;
+                if (!textures.has(texture)) textures.set(texture, renderCard(values, romanian, layout, look));
+                if (client.pixels(layer.ref, null, textures.get(texture))) layer.key = key;
             }
+            if (alarm && alarm !== layer.alarm && client.pulse) client.pulse(layer.ref);
+            layer.alarm = alarm;
         }
         let icon = layers.get('cold');
         const panel = client.targets.split(',').includes('panel:1920x720');
@@ -160,7 +210,7 @@ function background(ctx) {
     async function readGearbox(now) {
         if (egsPending || egsUnsupported || now < pollAt || !settings.get('gearbox') ||
             readings.get('gearboxSignal', now) !== null ||
-            settings.get('mode') !== 'always' && readings.warmed.has('gearbox')) return;
+            !always() && settings.get('hotAlert') === false && readings.warmed.has('gearbox')) return;
         const generation = cycle;
         egsPending = true;
         pollAt = now + 30000;
@@ -179,7 +229,7 @@ function background(ctx) {
                 const value = decode(reply[3], -40);
                 if (value !== null) {
                     readings.observe('gearbox', value, Date.now());
-                    pollAt = Date.now() + 8000;
+                    pollAt = Date.now() + (readings.warmed.has('gearbox') ? 20000 : 8000);
                     draw();
                 }
             }
@@ -230,7 +280,7 @@ function background(ctx) {
         close();
         watches.forEach(watch => watch.stop());
     });
-    return { preview, snapshot: () => ({ ready, live: readings.visible(settings, Date.now(), false).length,
+    return { preview, snapshot: () => ({ ready, live: readings.visible(settings, Date.now(), false, always()).length, hot: readings.hot.size > 0,
         readings: SENSORS.map(sensor => readings.get(sensor.id, Date.now())) }) };
 }
 
@@ -251,16 +301,23 @@ function start(ctx) {
             if (Number.isInteger(step)) settings.set(key, toSetting(step));
         });
     };
-    select('DT_MODE', 'mode', ['warm', 'always']);
+    select('DT_LOOK', 'look', LOOKS);
     for (const [index, sensor] of SENSORS.entries()) {
         toggle('DT_SENSOR' + index, sensor.id);
         slider('DT_WARM' + index, sensor.id + 'Warm',
             step => Math.min(sensor.max, Math.max(sensor.min, sensor.min + 5 * step)));
     }
+    for (const [index, sensor] of SENSORS.entries()) {
+        slider('DT_HOT' + index, sensor.id + 'Hot',
+            step => Math.min(sensor.hotMax, Math.max(sensor.hotMin, sensor.hotMin + 5 * step)));
+    }
     for (const [surface, target] of Object.entries(CONTROLS)) {
         const prefix = 'DT_' + surface.toUpperCase(), key = target.key;
         toggle(prefix + '_ON', key);
-        if (surface !== 'cold') select(prefix + '_LAYOUT', key + 'Layout', LAYOUT_KEYS);
+        if (surface !== 'cold') {
+            select(prefix + '_LAYOUT', key + 'Layout', LAYOUT_KEYS);
+            select(prefix + '_MODE', key + 'Mode', MODES);
+        }
         slider(prefix + '_SIZE', key + 'Size', step => Math.max(0, Math.min(6, step)));
         for (const [dir, axis, step] of [['LEFT', 'X', -10], ['RIGHT', 'X', 10], ['UP', 'Y', -10], ['DOWN', 'Y', 10]]) {
             ui.onClick(prefix + '_' + dir, () => {
@@ -275,6 +332,8 @@ function start(ctx) {
         ui.onClick(prefix + '_RESET', () => { settings.set(key + 'X', 0); settings.set(key + 'Y', 0); });
         if (service) ui.onClick(prefix + '_DEMO', () => service.preview.toggle(surface));
     }
+    toggle('DT_HOT_ON', 'hotAlert');
+    if (service) ui.onClick('DT_HOT_DEMO', () => service.preview.toggle('hot'));
     if (service) ui.onClick('DT_STOP', service.preview.stop);
 
     function render() {
@@ -285,10 +344,11 @@ function start(ctx) {
         const state = service && service.snapshot();
         const status = service && service.preview.current() ? t('Demo active', 'Demo activ') :
             !state || !state.ready ? t('Waiting for READY', 'Asteapta READY') :
+                state.hot ? t('Too hot: ease off', 'Prea fierbinte: ia piciorul') :
                 state.live ? t('Temperatures visible', 'Temperaturi afisate') :
-                    t('No cool sensors to display', 'Niciun senzor rece disponibil');
+                    t('Warm: hidden until something overheats', 'Cald: ascuns pana se incinge ceva');
         write('DT_STATUS', status, v => ui.text('DT_STATUS', v));
-        write('DT_MODE', settings.get('mode') === 'always' ? 1 : 0, v => ui.selected('DT_MODE', v));
+        write('DT_LOOK', settings.get('look') === 'numbers' ? 1 : 0, v => ui.selected('DT_LOOK', v));
         for (const [index, sensor] of SENSORS.entries()) {
             const id = 'DT_WARM' + index, limit = settings.get(sensor.id + 'Warm');
             write(sensor.id, settings.get(sensor.id), v => ui.checked('DT_SENSOR' + index, v));
@@ -301,10 +361,22 @@ function start(ctx) {
                 if (component && component.setStepValue) component.setStepValue((v - sensor.min) / 5);
             });
         }
+        write('DT_HOT_ON', settings.get('hotAlert') !== false, v => ui.checked('DT_HOT_ON', v));
+        for (const [index, sensor] of SENSORS.entries()) {
+            const id = 'DT_HOT' + index, limit = Number(settings.get(sensor.id + 'Hot')) || sensor.hot;
+            write(id, limit, v => {
+                ui.cells(id, 0, { TextDescription: t(...sensor.label) + ' ' + t('alert at', 'alerta la') + ' ' + v + ' °C' });
+                const component = ui.comp(id);
+                if (component && component.setStepValue) component.setStepValue((v - sensor.hotMin) / 5);
+            });
+        }
         for (const [surface, { key }] of Object.entries(CONTROLS)) {
             const prefix = 'DT_' + surface.toUpperCase(), id = prefix + '_SIZE';
             write(prefix + '_ON', settings.get(key), v => ui.checked(prefix + '_ON', v));
-            if (surface !== 'cold') write(prefix + '_LAYOUT', LAYOUT_KEYS.indexOf(layoutOf(settings, key)), v => ui.selected(prefix + '_LAYOUT', v));
+            if (surface !== 'cold') {
+                write(prefix + '_LAYOUT', LAYOUT_KEYS.indexOf(layoutOf(settings, key)), v => ui.selected(prefix + '_LAYOUT', v));
+                write(prefix + '_MODE', keeps(settings, key) ? 1 : 0, v => ui.selected(prefix + '_MODE', v));
+            }
             write(id, settings.get(key + 'Size'), step => {
                 ui.cells(id, 0, { TextDescription: t('Size', 'Marime') + ' ' + SIZES[step] + '%' });
                 const component = ui.comp(id);

@@ -18974,6 +18974,59 @@
 				],
 				"sdk": "sources/projects/AnamRaz--bmwApps/oap-sdk"
 			}
+		},
+		{
+			"requires": {
+				"cluster-render": "0.11.8",
+				"mgu-render": "0.8.9",
+				"mgu-python": "1.0.2"
+			},
+			"mguHmi": [
+				"ID7"
+			],
+			"title": "Ted 抬头显示",
+			"description": "在原厂 HUD 显示 CarPlay 歌词、胎压、油温、水温和行程。音乐应用需开启车载歌词或锁屏歌词，否则只显示歌名。随车启动。",
+			"uninstallable": true,
+			"id": "ted_hud",
+			"kind": "app",
+			"path": "sources/projects/chuted--ted-hud/apps/ted_hud",
+			"manifest": "store-source.json",
+			"build": {
+				"python": "tools/build_source_app.py",
+				"args": [
+					"{dir}",
+					"{id}",
+					"{version}"
+				],
+				"shared": [
+					"tools/build.py",
+					"sources/zh",
+					"sources/projects/chuted--ted-hud/LICENSE",
+					"sources/projects/chuted--ted-hud/THIRD_PARTY_NOTICES.md",
+					"sources/projects/chuted--ted-hud/kit/LICENSE.idrive7-apps",
+					"sources/projects/chuted--ted-hud/kit/LICENSE.nickgcode",
+					"sources/projects/chuted--ted-hud/kit/runtime",
+					"sources/projects/chuted--ted-hud/kit/tools",
+					"sources/shared/d10b7e5cf60e617e80d0",
+					"sources/shared/915b52795cdc80a4825c",
+					"sources/shared/1aae7b2f317ae41423b1",
+					"sources/shared/25b0dd846b52dd3ed54a",
+					"sources/shared/26959ab82633336e62d6",
+					"sources/shared/36fd2c46d7eaf06a49b1",
+					"sources/shared/42538cd867d947e78978",
+					"sources/shared/4934d2f267c435062a19",
+					"sources/shared/4bbed315ae1d755c29d2",
+					"sources/shared/5a050c080065eb8fbc34",
+					"sources/shared/8da9be6a3608cd7380e3",
+					"sources/shared/9c791a57e3430fbf4d8c",
+					"sources/shared/b7b697e5184948957163",
+					"sources/shared/d19141a9cd590270140c",
+					"sources/shared/d1919312b0adc1ebd036",
+					"sources/shared/e29f375606943df67939",
+					"sources/shared/c3b50f6b9f1c45887a63"
+				],
+				"sdk": "sources/projects/chuted--ted-hud/oap-sdk"
+			}
 		}
 	]
 }

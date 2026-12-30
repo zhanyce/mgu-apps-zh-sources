@@ -1,0 +1,157 @@
+{
+  "repo": "chuted/ted-hud",
+  "commit": "2149a1672ca5d17ab2cbd217746d6903b2c1cfe3",
+  "files": 84,
+  "size": 8544853,
+  "sha256": "ff42a3fa83ccbba6cc4ef802b220f888bad428787d44f10df8bcd1ae1385a3cc",
+  "excludedSDK": 0,
+  "archivePaths": [
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "kit",
+    "apps/ted_hud"
+  ],
+  "upstreamVersion": "0.4.0",
+  "sharedAssets": {
+    "kit/platform/permissions.json": {
+      "source": "sources/shared/d19141a9cd590270140c/platform/permissions.json",
+      "sha256": "a03a2d7be452e89f9ce5361820361dded34ef36aa1e4a5afda95a4a1b1e26b01"
+    },
+    "kit/runtime/anim.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/anim.js",
+      "sha256": "a16f3fabc5496a290ee1270c479236ce36e6f47a368ad02843219f249e98b43d"
+    },
+    "kit/runtime/audio_probe.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/audio_probe.js",
+      "sha256": "7747b6c34448bda717d1646d191fa47fbb7f611cccd372d21b58cac63006c9d3"
+    },
+    "kit/runtime/car.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/car.js",
+      "sha256": "b4356f5c03a22dc98da80ec2cb61aaf543e446fc7d7abdf262e184f4c87a54f0"
+    },
+    "kit/runtime/cluster_render.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/cluster_render.js",
+      "sha256": "a0d41ba9bf7509fdb7fb9149ff59690648ee8ffd3c6f147a11e287ee71eccd48"
+    },
+    "kit/runtime/diag.js": {
+      "source": "sources/shared/4934d2f267c435062a19/runtime/diag.js",
+      "sha256": "337bec1fed75f5216de2a3ef1fbe5cbb1e183b152a8071142a1009441bcd7cba"
+    },
+    "kit/runtime/dids.js": {
+      "source": "sources/shared/b7b697e5184948957163/runtime/dids.js",
+      "sha256": "cf6ae106099e64863a7806ad1db36cdd24f161c03a4d97fba1aa2d5b630c73f4"
+    },
+    "kit/runtime/display.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/display.js",
+      "sha256": "44242e564eac4b0b35cf4963ac63bed55d621065c64cc4eb308d953d4f531aa9"
+    },
+    "kit/runtime/ecus.js": {
+      "source": "sources/shared/4bbed315ae1d755c29d2/runtime/ecus.js",
+      "sha256": "f5ec3dbdece067f7eaa0080479dfde0d25b8a882f657df8b6f58f46f8622e149"
+    },
+    "kit/runtime/fonts/OFL-NotoSansSC.txt": {
+      "source": "sources/zh/OFL-NotoSansSC.txt",
+      "sha256": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded"
+    },
+    "kit/runtime/fonts/cjk.json": {
+      "source": "sources/shared/c3b50f6b9f1c45887a63/runtime/fonts/cjk.json",
+      "sha256": "056fe03661fedc25c3c750cd03e4e2feb58b9ffc57041926d57f08988097b13f"
+    },
+    "kit/runtime/fullscreen.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/fullscreen.js",
+      "sha256": "a9ba02d694e8ad1116f3829630dd522ffb5ccae58ce5876dfd40d9ef9a3df013"
+    },
+    "kit/runtime/gauges.js": {
+      "source": "sources/shared/1aae7b2f317ae41423b1/runtime/gauges.js",
+      "sha256": "38ce7339796f71da3cf58d8c2493de18831ec3303cb195d6ed3ba585050349dc"
+    },
+    "kit/runtime/gif.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/gif.js",
+      "sha256": "166693feaa3d636b2dcafb570a201d9f2df3492768f287669b699bb2107b30da"
+    },
+    "kit/runtime/gmark.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/gmark.js",
+      "sha256": "f06b0048f021dd7ef3a3e79dd719c755cd375b451b5d76532b23ffb944a3826b"
+    },
+    "kit/runtime/hmi-text.js": {
+      "source": "sources/shared/36fd2c46d7eaf06a49b1/runtime/hmi-text.js",
+      "sha256": "74d96fd26ec53f4dc55fd36e079901ed03994794c8b31ae37e93e095092814e0"
+    },
+    "kit/runtime/hmi_widgets.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/hmi_widgets.js",
+      "sha256": "622c7d425f0aed6f9bb170596d35e41a8928eb1a498264fdb7bd6dc41926e218"
+    },
+    "kit/runtime/homewidget.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/homewidget.js",
+      "sha256": "eb7ee1047931d8c6a91cf701a9f8953f0b0af4aa0e7843a1e70eb42ab9a41177"
+    },
+    "kit/runtime/hud_claim.js": {
+      "source": "sources/shared/9c791a57e3430fbf4d8c/runtime/hud_claim.js",
+      "sha256": "02eb68db41e97662c972af90b30fe6d02d8e1d23e29e96250a093c3dcb7b33df"
+    },
+    "kit/runtime/i18n.js": {
+      "source": "sources/shared/25b0dd846b52dd3ed54a/runtime/i18n.js",
+      "sha256": "c57022ea82081eb52408c16c77b1286443f57765a9252eaf906fe93d10ed8d92"
+    },
+    "kit/runtime/mgu.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/mgu.js",
+      "sha256": "aa933ff68d0e22816ae4776246f05bdd9424cda7ba4334186c9fdd44b1f31684"
+    },
+    "kit/runtime/pack.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/pack.js",
+      "sha256": "8b1861ec2fd2c2fa97acf05aa5f3d0dc184e028db200ab88afcd98467f29aa2c"
+    },
+    "kit/runtime/parked.js": {
+      "source": "sources/shared/5a050c080065eb8fbc34/runtime/parked.js",
+      "sha256": "43f5517ad9badb0d23a11bb59a9c4501482891a23443861e3f5bdd10d1dcab57"
+    },
+    "kit/runtime/png.js": {
+      "source": "sources/shared/1aae7b2f317ae41423b1/runtime/png.js",
+      "sha256": "436143de6a10d1ef5667457aa1882373a6dde9e12959ff9bf7bdee03abf0997b"
+    },
+    "kit/runtime/readonly-diag.js": {
+      "source": "sources/shared/26959ab82633336e62d6/runtime/readonly-diag.js",
+      "sha256": "8882a628ee5ab8040fda02b759beafc134eaa7a973ddd3d6ae5e6b5a8d640059"
+    },
+    "kit/runtime/record.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/record.js",
+      "sha256": "5171c42e1542c897b7830f2869afef937c76ec6e4e240a95310cb806b23427c2"
+    },
+    "kit/runtime/renderd.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/renderd.js",
+      "sha256": "bf087afdfab82f2efe21f34031fe3c36fe7ffdc76744af1a56b5e2d23d93a99b"
+    },
+    "kit/runtime/sheet.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/sheet.js",
+      "sha256": "049438e9d1973f1d20d5bc23770fd5f9c0df2c2cd5c02289552b969e55bd4f67"
+    },
+    "kit/runtime/signals.js": {
+      "source": "sources/shared/42538cd867d947e78978/runtime/signals.js",
+      "sha256": "92e3e397aef9cd44fcef989c3802af7980b7f3340028dba3fd4a1741bc940e23"
+    },
+    "kit/runtime/sim.js": {
+      "source": "sources/shared/d1919312b0adc1ebd036/runtime/sim.js",
+      "sha256": "bf16b8383c5f9a7e4da07a754b9f50fadce0f621825368bbec1e459581d6148e"
+    },
+    "kit/runtime/themes.js": {
+      "source": "sources/shared/e29f375606943df67939/runtime/themes.js",
+      "sha256": "c24c641a0e82c4b9bc1ba91ebc2916044de9e160e40d0cf888943fc12d80fa58"
+    },
+    "kit/runtime/uplink.js": {
+      "source": "sources/shared/915b52795cdc80a4825c/runtime/uplink.js",
+      "sha256": "6d620843a2c583991cc00ec805b628b7137d55398dff67661ac6784e0557c65d"
+    },
+    "kit/runtime/widget_anim.js": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/runtime/widget_anim.js",
+      "sha256": "52dcb12ba34fdb454985d2cb1fdafdd296bd948bf51fb8e87a47c9ca7310f744"
+    },
+    "kit/tools/oapgen/gen.js": {
+      "source": "sources/shared/8da9be6a3608cd7380e3/tools/oapgen/gen.js",
+      "sha256": "03353755765fd356df9b22b5042e5cb2227e057bcc933713b2c16147684bae1a"
+    },
+    "kit/tools/pack_data.py": {
+      "source": "sources/shared/d10b7e5cf60e617e80d0/tools/pack_data.py",
+      "sha256": "578b9409ba3d7d8c4755b158858c4aa2349ff04d4eeb3dc7330babf41d6d1770"
+    }
+  }
+}

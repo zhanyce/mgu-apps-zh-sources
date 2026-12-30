@@ -6,10 +6,23 @@
   "sha256": "b8b5de365ee30f91b543a71e8144d7500019f438578546eb8eeecaee217f20bc",
   "excludedSDK": 2,
   "archivePaths": [
-    "apps/aref_carlyrics/art/artwork.js",
     "apps/aref_carlyrics/art/px.js",
     "apps/aref_carlyrics/art/px_wasm.js",
     "apps/aref_eta"
   ],
-  "upstreamVersion": "1.41.0"
+  "upstreamVersion": "1.41.0",
+  "sharedAssets": {
+    "apps/aref_carlyrics/art/artwork.js": {
+      "source": "sources/projects/arefahmad--idrive7-apps/apps/aref_carlyrics/art/artwork.js",
+      "sha256": "07073c568e998f84ecb2037dfbf67f49883a28820540950dad77a78507abcdc6"
+    }
+  },
+  "dependencies": [
+    {
+      "repo": "arefahmad/idrive7-apps",
+      "commit": "ce2312a305bf816f19b1d7a9cb38e805fdf94ab4",
+      "sha256": "34970615b89f588a92994fab03eb1211a027b738a68b380f0cdce13749701b4d",
+      "path": "apps/aref_carlyrics/art/artwork.js"
+    }
+  ]
 }
