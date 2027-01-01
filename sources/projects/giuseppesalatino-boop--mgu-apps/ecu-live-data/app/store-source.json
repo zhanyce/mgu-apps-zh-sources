@@ -1,7 +1,7 @@
 {
   "id": "boostline_cn",
-  "version": "1.4.5",
-  "upstreamVersion": "1.4.4",
+  "version": "1.4.6",
+  "upstreamVersion": "1.4.5",
   "title": "增压仪表",
   "description": "查看 ECU 的增压和发动机实时参数。",
   "translations": {
@@ -53,7 +53,6 @@
     "Calculated load": "计算负荷",
     "Can't read it:": "无法读取：",
     "Capture": "采样记录",
-    "Capture running: all channels stay on. Stop it for fast mode": "正在记录：所有通道保持开启。停止后可用快速模式",
     "Capture saved:": "记录已保存：",
     "Capture:": "记录：",
     "Captures (CSV logs)": "采样记录（CSV 日志）",
@@ -456,7 +455,8 @@
     "speedo": "车速表",
     "standing start": "静止起步",
     "tests": "项测试",
-    "then accelerate through it.": "然后加速通过。"
+    "then accelerate through it.": "然后加速通过。",
+    "Capture running: it keeps its own channels, this page is read when it stops": "正在记录，保留原通道。停止记录后读取本页。"
   },
   "kit": "sources/projects/giuseppesalatino-boop--mgu-apps/revisions/4085c54fb2b9/vendor/idrive7-apps",
   "displayTemplates": {

@@ -1,10 +1,15 @@
 'use strict';
 const fs = require('fs');
+const path = require('path');
 const { Canvas } = require('./kit/canvas');
 const { ClusterRender, DEFAULT_PATH } = require('./cluster_render_client');
 const colors = { requested:'#ffbc42', running:'#FC9D03', completed:'#57ce82' };
 const labels = { requested:'Regeneration requested', running:'Regeneration running', completed:'Regeneration completed' };
 const Z = 1000; // high requested priority, renderer/car arbitration still applies
+// The notification shown now, for an instrument cluster app that draws it in its own style (README): { v, at, show, compact, test }.
+// `at` changes every BEAT_MS while there is one; a file that stops changing is out of date.
+const STATE_FILE = 'mgu-dpf-regen.json', BEAT_MS = 2000;
+const stateFile = () => path.join(process.env.MGU_DPF_DIR || '/tmp', STATE_FILE);
 const MAP_BOTTOM = 476; // 4 px above the bottom of the 1088x480 map target
 function frame(state, compact, test) {
     const w = compact ? 80 : 460, h = compact ? 80 : 104;
@@ -35,10 +40,23 @@ class Notifications {
     constructor(settings,log,clock, factory) {
         this.s=settings; this.log=log; this.now=clock; this.factory=factory||(()=>new ClusterRender('sas46_dpf_monitor'));
         this.state=null; this.since=0; this.doneUntil=0; this.testActive=false; this.ref=0; this.key=''; this.cr=null; this.layerStatus='Idle'; this.desired=null; this.failedKey='';
+        this.told=undefined; this.toldAt=0; this.tellFailed=false;
+    }
+    /** Writes the notification for the other apps (null: none): a whole file or nothing, readable by every app's user. */
+    tell(d) {
+        const key=d?d.key:null, now=this.now();
+        if(key===this.told && (!d || now-this.toldAt<BEAT_MS)) return;
+        this.told=key; this.toldAt=now;
+        const f=stateFile();
+        try {
+            fs.writeFileSync(f+'.tmp',JSON.stringify({v:1,at:Math.round(now),show:d?d.show:null,compact:!!d&&d.compact,test:!!d&&d.test}));
+            try { fs.chmodSync(f+'.tmp',0o644); } catch(e) { /* not on this file system */ }
+            fs.renameSync(f+'.tmp',f); this.tellFailed=false;
+        } catch(e) { if(!this.tellFailed) this.report('state not shared: '+e.message,true); this.tellFailed=true; }
     }
     status() { return this.cr ? this.layerStatus : fs.existsSync(DEFAULT_PATH) ? 'Idle (no active notification)' : 'Renderer socket unavailable'; }
     report(msg, error) { const fn=error?this.log.warn:this.log.info; if(fn) fn.call(this.log,'cluster: '+msg); }
-    close() { const cr=this.cr; this.cr=null; this.desired=null; if(cr) cr.close(); this.ref=0; this.key=''; this.failedKey=''; this.layerStatus='Idle'; }
+    close() { this.tell(null); const cr=this.cr; this.cr=null; this.desired=null; if(cr) cr.close(); this.ref=0; this.key=''; this.failedKey=''; this.layerStatus='Idle'; }
     open() {
         const cr=this.cr=this.factory(); this.layerStatus='Connecting';
         cr.on('ready',()=>{ if(this.cr!==cr) return; this.report('renderer ready'); this.layerStatus='Connected'; this.key=''; this.failedKey=''; this.flush(); });
@@ -82,8 +100,9 @@ class Notifications {
         if(!show) { this.close(); return; }
         const key=show+':'+compact+':'+test;
         this.desired={key,show,compact,test};
+        this.tell(this.desired);
         if(!this.cr) this.open();
         this.flush();
     }
 }
-module.exports={Notifications,frame,Z,MAP_BOTTOM};
+module.exports={Notifications,frame,Z,MAP_BOTTOM,STATE_FILE,BEAT_MS};

@@ -13,5 +13,11 @@
     "projects/sound-drive/kit/platform",
     "projects/sound-drive/kit/tools",
     "projects/sound-drive/kit/localization"
-  ]
+  ],
+  "sharedAssets": {
+    "projects/sound-drive/kit/runtime/fonts/cjk.json": {
+      "source": "sources/shared/3df6600fa9abcee88a1e/runtime/fonts/cjk.json",
+      "sha256": "bd3b9a402fc56d8801775b23a75620edffec75e32c561cd96a35f879a5f989fe"
+    }
+  }
 }

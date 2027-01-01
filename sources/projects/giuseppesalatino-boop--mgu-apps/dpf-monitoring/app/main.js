@@ -172,16 +172,17 @@ mgu.run({
         /* The engine unit's family (its SGBD index, 22 F1 50, in config.dpf.families): which layouts the identifiers
          * marked "dde" have. d94 and an unknown index are read with d83's, shown as unverified. */
         const FAM = cfg.families || {};
-        let ddeIndex = null, family = null, identAt = 0;
+        let ddeIndex = null, family = null, identAt = 0, identOk = false;      // identOk: the last try was answered
         // setting "Engine unit": auto (the SGBD index), or the family named
         const forced = () => { const e = settings.get('engine'); return e === 'd83' || e === 'd7x' ? e : null; };
         const layout = () => ((forced() || family) === 'd7x' ? 'd7x' : 'd83');
         const verified = () => !!forced() || family === 'd83' || family === 'd7x';
         async function identify() {
-            identAt = mono();
+            identAt = mono(); identOk = false;
             let u = null;
             try { u = await link.physical(cfg.ecu, 0x22, [0xF1, 0x50], 1500, (x) => x[0] === 0x62 && x[1] === 0xF1 && x[2] === 0x50); } catch (e) { return; }
             if (!u || u.length < 6) return;
+            identOk = true;
             ddeIndex = [u[3], u[4], u[5]].map((b) => (b < 16 ? '0' : '') + b.toString(16).toUpperCase()).join('');
             family = Object.keys(FAM).find((f) => Array.isArray(FAM[f]) && FAM[f].indexOf(ddeIndex) >= 0) || 'unknown';
             log.info('engine unit: SGBD index ' + ddeIndex + ' -> ' + family + (verified() ? '' : ' (read as DDE 8.3, unverified)'));
@@ -949,7 +950,7 @@ mgu.run({
                 ['Engine coolant', num(T(d.coolant), 0, tU()), 'Needs: over ' + Math.round(T(RegenRequest.WARM_C)) + ' ' + tU()],
                 ['Exhaust before DPF', num(T(d.tDpf), 0, tU()), 'Runs at about ' + Math.round(T(600)) + ' ' + tU()],
                 ['Since the last regeneration', dist(d.distSince, 1), 'Soot ' + num(d.soot, 1, 'g') + (G.isNum(d.loadPct) ? ' (' + Math.round(d.loadPct) + ' %)' : '')],
-                ['Regenerations blocked', G.isNum(d.lock) ? (d.lock === 1 ? 'Yes' : 'No') : '--', 'Needs: No'],
+                ['Regenerations blocked', G.isNum(d.lock) ? (d.lock !== 0 ? 'Yes' : 'No') : '--', 'Needs: No'],
             ];
             items.forEach((a, i) => {
                 const x = 40 + (i % 2) * 465, y = 90 + Math.floor(i / 2) * 175;
@@ -971,15 +972,25 @@ mgu.run({
             cv.text(label, 1277, 350, 27, off ? P.dim : '#ffffff', { align: 'center' });
             if (cv.own) cv.target(1010, 300, 535, 78, req.onPress, 'request-regen');
             const msg = req.phase === 'sent' ? (d.demo ? 'Demo: nothing was sent.' : 'Accepted. Keep driving: it starts once the conditions allow.')
+                : req.phase === 'unknown' ? 'No answer: it may have arrived. Wait 10 min.'
                 : req.phase === 'failed' ? 'Not sent: ' + req.why : req.phase === 'armed' ? 'Press again within 10 s to send it.' : req.blocked ? req.blocked : 'Press, then confirm.';
-            cv.text(msg, 1010, 420, 21, req.phase === 'sent' ? P.good : req.phase === 'failed' ? P.warn : P.dim);
+            cv.text(msg, 1010, 420, 21, req.phase === 'sent' ? P.good : req.phase === 'failed' || req.phase === 'unknown' ? P.warn : P.dim);
             cv.text('Use at your own risk. Not tried on every engine unit.', 1010, 498, 18, P.faint);
         }
 
         return { attach(view) {
         const ctx = view, ui = view.ui;
-        // the regeneration request (Regeneration page): '' -> armed (10 s) -> sending -> sent / failed
-        const rq = new RegenRequest({ signals: ctx.signals, log });
+        // the regeneration request (Regeneration page): '' -> armed (10 s) -> sending -> sent / failed / unknown (no answer)
+        const rq = new RegenRequest({ signals: ctx.signals, log, lastAt: store.askedAt, onAttempt: (at) => { store.askedAt = at; save(); } });
+        // the engine unit asked again just before the write: still the same one, and what its regeneration does now
+        const checkNow = async () => {
+            const was = ddeIndex, now = { same: false };
+            await identify();
+            if (!was || ddeIndex !== was || !identOk) return now;
+            now.same = true;
+            for (const k of ['regenReq', 'opMode', 'pid8b', 'lock']) now[k] = await rd.value(k, cands(k));
+            return now;
+        };
         const req = { phase: '', why: '', until: 0, blocked: null };
         const resetForce = () => { if (req.phase !== 'sending') { req.phase = ''; req.why = ''; } };
         const liveNow = () => !!(link.available && lastReal && mono() - lastReal < 15000);
@@ -993,8 +1004,9 @@ mgu.run({
             }
             if (blocked) { req.phase = 'failed'; req.why = blocked; return render(); }
             req.phase = 'sending';
-            rq.send(family, d.demo).then((res) => {
-                if (res.ok) { req.phase = 'sent'; askedUntil = mono() + 3600000; wantSlow = true; } else { req.phase = 'failed'; req.why = res.why; }
+            const still = () => foreground && page === REGEN_PAGE && !!settings.get('experimentalRegen') && !demoOn();
+            rq.send(family, { demo: d.demo, was: { opMode: d.opMode, pid8b: d.pid8b }, check: checkNow, still }).then((res) => {
+                if (res.ok) { req.phase = 'sent'; askedUntil = mono() + 3600000; wantSlow = true; } else { req.phase = res.unknown ? 'unknown' : 'failed'; req.why = res.why; }
                 render();
             });
             return render();

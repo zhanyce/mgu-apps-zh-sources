@@ -1,0 +1,23 @@
+{
+  "repo": "metil31/idrive-apps",
+  "commit": "fe9dad48c814905852eb8dd2151d49e0b5b2eb05",
+  "files": 286,
+  "size": 36524894,
+  "sha256": "ed5e00e84a900ff143fdb6060100d39c85aba4b2e2a1cf7ed217030d434da29b",
+  "excludedSDK": 0,
+  "upstreamVersion": "0.2.0",
+  "archivePaths": [
+    "projects/sound-drive/LICENSE",
+    "projects/sound-drive/apps/nav_probe",
+    "projects/sound-drive/kit/runtime",
+    "projects/sound-drive/kit/platform",
+    "projects/sound-drive/kit/tools",
+    "projects/sound-drive/kit/localization"
+  ],
+  "sharedAssets": {
+    "projects/sound-drive/kit/runtime/fonts/cjk.json": {
+      "source": "sources/shared/c3b50f6b9f1c45887a63/runtime/fonts/cjk.json",
+      "sha256": "056fe03661fedc25c3c750cd03e4e2feb58b9ffc57041926d57f08988097b13f"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "id": "dpf_id7_cn",
-  "version": "1.6.5",
-  "upstreamVersion": "1.6.4",
+  "version": "1.6.6",
+  "upstreamVersion": "1.6.6",
   "title": "DPF 仪表",
   "description": "查看颗粒捕集器和发动机读数。实验性再生请求默认关闭，启用并确认后会写入发动机控制单元。",
   "translations": {
@@ -318,7 +318,9 @@
     "DDE refused the request": "发动机控制单元已拒绝请求",
     "No confirmation from DDE": "未收到发动机控制单元的确认",
     "Writes the DDE fuel counter (QFL) to 200 L.": "将把发动机控制单元的燃油计数器（QFL）写为 200 升。",
-    "Press twice to confirm": "按两次确认"
+    "Press twice to confirm": "按两次确认",
+    "No answer: it may have arrived. Wait 10 min.": "未收到回复，请求可能已送达。请等待 10 分钟。",
+    "Regeneration state or lock not known": "无法确认再生状态或锁定状态"
   },
   "kit": "sources/projects/giuseppesalatino-boop--mgu-apps/revisions/4085c54fb2b9/vendor/idrive7-apps",
   "displayTemplates": {
