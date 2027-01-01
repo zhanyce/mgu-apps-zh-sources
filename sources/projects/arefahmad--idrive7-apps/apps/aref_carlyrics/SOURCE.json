@@ -1,16 +1,16 @@
 {
   "repo": "arefahmad/idrive7-apps",
-  "commit": "6716d91865e5539d408550381ef1e4d0cd71a913",
-  "files": 710,
-  "size": 16532476,
-  "sha256": "c3925bd4916ce99f783a7ca92ad691dc3d770d9d9d8c8b03377debe32d4661df",
+  "commit": "884fddc695f260363bf882962db7399a82111411",
+  "files": 787,
+  "size": 18501729,
+  "sha256": "fe7d638672c6fc6c559d6ee5ac6fa0ef0295e167e3d0426d6c22db7d503cc364",
   "excludedSDK": 2,
   "archivePaths": [
     "apps/aref_carlyrics",
     "kit/runtime/display.js",
     "kit/runtime/record.js"
   ],
-  "upstreamVersion": "0.28.4",
+  "upstreamVersion": "0.28.5",
   "sharedAssets": {
     "kit/runtime/display.js": {
       "source": "sources/shared/957e58ff75440daa1b90/runtime/display.js",

@@ -8,12 +8,18 @@
       "description": "只读查看车辆和控制单元实时数据，提供带燃油费用的行程电脑、自定义仪表页面和主屏幕小组件。"
     }
   },
-  "version": "1.2.32",
+  "version": "1.4.3",
   "vendor": "custom",
   "loggingId": "OA9D",
   "iconGlyph": "gauge",
-  "mguHmi": ["ID7", "ID8"],
-  "requires": { "idrive7-renderd": "2.1.18", "mgu-inputgate": "1.1.0" },
+  "mguHmi": [
+    "ID7",
+    "ID8"
+  ],
+  "requires": {
+    "idrive7-renderd": "2.1.18",
+    "mgu-inputgate": "1.1.0"
+  },
   "signals": {
     "de.bmw.infotainment.vehicle.Vehicle": {
       "_optional": "the car's pressure unit: boost and tyre pressures come in it",
@@ -90,10 +96,17 @@
       "statusTyreTemperature": "rs",
       "statusTargetTyrePressure": "rs"
     },
-    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {"_optional": "the cluster's display data: its gear (a G8x manual's, issue #301)", "functionalLibraryData": "rs"},
-    "de.bmw.infotainment.displaydata.DisplayDataServer2": {"_optional": "the cluster's display data: its gear, raw (issue #301)", "functionalLibraryData": "rs"},
+    "de.bmw.infotainment.displaydataserver.DisplayDataServer": {
+      "_optional": "the cluster's display data: its gear (a G8x manual's, issue #301)",
+      "functionalLibraryData": "rs"
+    },
+    "de.bmw.infotainment.displaydata.DisplayDataServer2": {
+      "_optional": "the cluster's display data: its gear, raw (issue #301)",
+      "functionalLibraryData": "rs"
+    },
     "de.bmw.powertrain.Powertrain": {
-      "ActualValueRPMWheel": "s", "dataDisplayGearboxSecure": "s"
+      "ActualValueRPMWheel": "s",
+      "dataDisplayGearboxSecure": "s"
     },
     "de.bmw.chassis.VehicleModel": {
       "LaneSlope": "s",
@@ -247,6 +260,25 @@
   },
   "settings": [
     {
+      "key": "appTheme",
+      "label": "App theme",
+      "type": "choice",
+      "default": "classic",
+      "options": [
+        [
+          "classic",
+          "Classic"
+        ],
+        [
+          "modern",
+          "Modern"
+        ]
+      ],
+      "modern": {
+        "at": 0
+      }
+    },
+    {
       "key": "show",
       "label": "Unit pages show",
       "type": "choice",
@@ -265,13 +297,27 @@
           "all",
           "Everything it lists"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 16,
+        "group": "More pages and data",
+        "when": {
+          "unitsPage": true
+        }
+      }
     },
     {
       "key": "autoScan",
       "label": "Scan units when opened",
       "type": "bool",
-      "default": true
+      "default": true,
+      "modern": {
+        "at": 17,
+        "group": "More pages and data",
+        "when": {
+          "unitsPage": true
+        }
+      }
     },
     {
       "key": "widget",
@@ -303,7 +349,12 @@
           "6",
           "Gauges 6"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 3,
+        "group": "Home screen",
+        "label": "Widget shows"
+      }
     },
     {
       "key": "widgetFit",
@@ -323,7 +374,12 @@
           "large",
           "Fill the widget"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 4,
+        "group": "Home screen",
+        "label": "Widget picture"
+      }
     },
     {
       "key": "widgetFps",
@@ -337,13 +393,23 @@
         8,
         12
       ],
-      "when": {"advanced": true}
+      "when": {
+        "advanced": true
+      },
+      "modern": {
+        "at": 26,
+        "group": "Advanced"
+      }
     },
     {
       "key": "trips",
       "label": "Trip computer (counts every drive)",
       "type": "bool",
-      "default": true
+      "default": true,
+      "modern": {
+        "at": 1,
+        "group": "Trips"
+      }
     },
     {
       "key": "currency",
@@ -443,7 +509,11 @@
           "INR",
           "INR"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 2,
+        "group": "Trips"
+      }
     },
     {
       "key": "tempUnit",
@@ -459,7 +529,11 @@
           "f",
           "Fahrenheit"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 7,
+        "group": "Units"
+      }
     },
     {
       "key": "pressureUnit",
@@ -479,7 +553,11 @@
           "kpa",
           "kPa"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 8,
+        "group": "Units"
+      }
     },
     {
       "key": "torqueUnit",
@@ -495,7 +573,11 @@
           "lbft",
           "lb-ft"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 9,
+        "group": "Units"
+      }
     },
     {
       "key": "powerUnit",
@@ -515,7 +597,11 @@
           "ps",
           "PS"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 10,
+        "group": "Units"
+      }
     },
     {
       "key": "distUnit",
@@ -531,7 +617,11 @@
           "mi",
           "miles, mph"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 5,
+        "group": "Units"
+      }
     },
     {
       "key": "volumeUnit",
@@ -551,7 +641,11 @@
           "galuk",
           "UK gallons"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 6,
+        "group": "Units"
+      }
     },
     {
       "key": "lambdaAs",
@@ -567,27 +661,156 @@
           "afr",
           "AFR (air-fuel ratio)"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 11,
+        "group": "Units"
+      }
     },
     {
       "key": "directLink",
       "label": "Direct engine link (beta): quicker reads over the car's network",
       "type": "bool",
-      "default": false
+      "default": false,
+      "modern": {
+        "at": 20,
+        "group": "More pages and data"
+      }
     },
     {
       "key": "details",
       "label": "Show sources and unverified values",
       "type": "bool",
-      "default": false
+      "default": false,
+      "modern": {
+        "at": 19,
+        "group": "More pages and data"
+      }
     },
-    {"key": "advanced", "label": "Advanced settings", "type": "bool", "default": false},
-    {"key": "hunter", "label": "Signal Hunter tab (developer)", "type": "bool", "default": false, "when": {"advanced": true}},
-    {"key": "hunterLabel", "label": "Signal Hunter: label", "type": "choice", "default": "door", "when": {"advanced": true, "hunter": true},
-     "options": [["door", "Door"], ["window", "Window"], ["climate", "Climate"], ["wiper", "Wiper"], ["light", "Light"], ["button", "Button"], ["mode", "Mode"], ["other", "Other"]]},
-    {"key": "hunterWindow", "label": "Signal Hunter: window length", "type": "number", "unit": "s", "default": 30, "steps": [10, 20, 30], "when": {"advanced": true, "hunter": true}},
-    {"key": "hunterSpeed", "label": "Signal Hunter: play speed", "type": "number", "unit": "x", "default": 0.25, "steps": [0.25, 1], "when": {"advanced": true, "hunter": true}},
-    {"key": "hunterNoisy", "label": "Signal Hunter: show noisy values", "type": "bool", "default": false, "when": {"advanced": true, "hunter": true}},
+    {
+      "key": "advanced",
+      "label": "Advanced settings",
+      "type": "bool",
+      "default": false,
+      "modern": {
+        "at": 25,
+        "group": "Advanced"
+      }
+    },
+    {
+      "key": "hunter",
+      "label": "Signal Hunter tab (developer)",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "advanced": true
+      },
+      "modern": {
+        "at": 27,
+        "group": "Advanced"
+      }
+    },
+    {
+      "key": "hunterLabel",
+      "label": "Signal Hunter: label",
+      "type": "choice",
+      "default": "door",
+      "when": {
+        "advanced": true,
+        "hunter": true
+      },
+      "options": [
+        [
+          "door",
+          "Door"
+        ],
+        [
+          "window",
+          "Window"
+        ],
+        [
+          "climate",
+          "Climate"
+        ],
+        [
+          "wiper",
+          "Wiper"
+        ],
+        [
+          "light",
+          "Light"
+        ],
+        [
+          "button",
+          "Button"
+        ],
+        [
+          "mode",
+          "Mode"
+        ],
+        [
+          "other",
+          "Other"
+        ]
+      ],
+      "modern": {
+        "at": 28,
+        "group": "Advanced"
+      }
+    },
+    {
+      "key": "hunterWindow",
+      "label": "Signal Hunter: window length",
+      "type": "number",
+      "unit": "s",
+      "default": 30,
+      "steps": [
+        10,
+        20,
+        30
+      ],
+      "when": {
+        "advanced": true,
+        "hunter": true
+      },
+      "modern": {
+        "at": 29,
+        "group": "Advanced"
+      }
+    },
+    {
+      "key": "hunterSpeed",
+      "label": "Signal Hunter: play speed",
+      "type": "number",
+      "unit": "x",
+      "default": 0.25,
+      "steps": [
+        0.25,
+        1
+      ],
+      "when": {
+        "advanced": true,
+        "hunter": true
+      },
+      "modern": {
+        "at": 30,
+        "group": "Advanced"
+      }
+    },
+    {
+      "key": "hunterNoisy",
+      "label": "Signal Hunter: show noisy values",
+      "type": "bool",
+      "default": false,
+      "when": {
+        "advanced": true,
+        "hunter": true
+      },
+      "modern": {
+        "at": 31,
+        "group": "Advanced"
+      }
+    },
     {
       "key": "theme",
       "label": "Colour theme",
@@ -610,7 +833,11 @@
           "amber",
           "Night Amber"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 21,
+        "group": "Look"
+      }
     },
     {
       "key": "layout",
@@ -626,7 +853,11 @@
           "standard",
           "Standard"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 22,
+        "group": "Look"
+      }
     },
     {
       "key": "renderer",
@@ -642,7 +873,11 @@
           "software",
           "Software"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 23,
+        "group": "Look"
+      }
     },
     {
       "key": "demo",
@@ -662,7 +897,76 @@
           "off",
           "Never"
         ]
-      ]
+      ],
+      "modern": {
+        "at": 24,
+        "group": "Look"
+      }
+    },
+    {
+      "key": "allValues",
+      "label": "All engine values",
+      "type": "bool",
+      "default": false,
+      "group": "More pages and data",
+      "when": {
+        "appTheme": "modern"
+      },
+      "modern": {
+        "at": 12
+      }
+    },
+    {
+      "key": "energyPage",
+      "label": "Battery page (12 V, 48 V)",
+      "type": "bool",
+      "default": false,
+      "group": "More pages and data",
+      "when": {
+        "appTheme": "modern"
+      },
+      "modern": {
+        "at": 13
+      }
+    },
+    {
+      "key": "signalsPage",
+      "label": "Car signals page",
+      "type": "bool",
+      "default": false,
+      "group": "More pages and data",
+      "when": {
+        "appTheme": "modern"
+      },
+      "modern": {
+        "at": 14
+      }
+    },
+    {
+      "key": "unitsPage",
+      "label": "Control units page",
+      "type": "bool",
+      "default": false,
+      "group": "More pages and data",
+      "when": {
+        "appTheme": "modern"
+      },
+      "modern": {
+        "at": 15
+      }
+    },
+    {
+      "key": "logPage",
+      "label": "Log page",
+      "type": "bool",
+      "default": false,
+      "group": "More pages and data",
+      "when": {
+        "appTheme": "modern"
+      },
+      "modern": {
+        "at": 18
+      }
     }
   ]
 }

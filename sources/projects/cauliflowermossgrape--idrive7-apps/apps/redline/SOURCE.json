@@ -1,12 +1,24 @@
 {
   "repo": "cauliflowermossgrape/idrive7-apps",
-  "commit": "0a5f8bb27199cd17b13198de098e7e539512096f",
-  "files": 901,
-  "size": 57434130,
-  "sha256": "570b9f706e831bb066fbcafecac815a097d43786b63e60a4cc9d3883222bccdf",
+  "commit": "bec973eb57242870fd4abc297d4d595d32b40842",
+  "files": 951,
+  "size": 58689857,
+  "sha256": "9c4e9e5a67c70096e882fa07246d628f3a83e106908611cd0319cdf6357329ca",
   "excludedSDK": 0,
   "archivePaths": [
-    "apps/redline"
+    "apps/redline",
+    "kit/localization/fonts/korean.json",
+    "kit/localization/fonts/OFL-NotoSansKR.txt"
   ],
-  "upstreamVersion": "2.2.13"
+  "upstreamVersion": "2.3.1",
+  "sharedAssets": {
+    "kit/localization/fonts/korean.json": {
+      "source": "sources/shared/f91caa36434b0805716c/localization/fonts/korean.json",
+      "sha256": "ae4c3c2728fd414d5b001d3c413cbfc3c4cc0588f983bc82d6d038b574273dc9"
+    },
+    "kit/localization/fonts/OFL-NotoSansKR.txt": {
+      "source": "sources/shared/3bfc1f6cd357253ad0a2/localization/fonts/OFL-NotoSansKR.txt",
+      "sha256": "77fe79c891328aee1528d3efa06f344798c180d0d4df0ea02efe243f63c865fe"
+    }
+  }
 }

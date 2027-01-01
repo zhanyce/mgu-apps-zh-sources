@@ -1,12 +1,49 @@
 {
   "repo": "cauliflowermossgrape/idrive7-apps",
-  "commit": "0a5f8bb27199cd17b13198de098e7e539512096f",
-  "files": 901,
-  "size": 57434130,
-  "sha256": "570b9f706e831bb066fbcafecac815a097d43786b63e60a4cc9d3883222bccdf",
+  "commit": "bec973eb57242870fd4abc297d4d595d32b40842",
+  "files": 951,
+  "size": 58689857,
+  "sha256": "9c4e9e5a67c70096e882fa07246d628f3a83e106908611cd0319cdf6357329ca",
   "excludedSDK": 0,
   "archivePaths": [
-    "apps/dtc_scanner"
+    "apps/dtc_scanner",
+    "kit/tools/build_diagnostic_zh.py",
+    "kit/localization/diagnostic-full.zh-CN.json",
+    "kit/localization/diagnostic-overrides.zh-CN.json",
+    "kit/localization/diagnostic-full-manifest.json",
+    "kit/localization/diagnostic-terms.tsv",
+    "kit/localization/diagnostic-full-terms.tsv",
+    "kit/localization/fonts/diagnostic-zh-CN.json"
   ],
-  "upstreamVersion": "2.15.15"
+  "upstreamVersion": "2.17.1",
+  "sharedAssets": {
+    "kit/tools/build_diagnostic_zh.py": {
+      "source": "sources/shared/12f3b55e427e08d4dd16/tools/build_diagnostic_zh.py",
+      "sha256": "3fb0ef6d52e20cf276f0f732f465c4fd56cb054e03957f24393b607d5891c989"
+    },
+    "kit/localization/diagnostic-full.zh-CN.json": {
+      "source": "sources/shared/20f3e6deefdd6099162d/localization/diagnostic-full.zh-CN.json",
+      "sha256": "f1217e13b23b0a10db3a23a8b4d11f5e603b34fcafaf11cdd6544420a9101e9a"
+    },
+    "kit/localization/diagnostic-overrides.zh-CN.json": {
+      "source": "sources/shared/20f3e6deefdd6099162d/localization/diagnostic-overrides.zh-CN.json",
+      "sha256": "bce13aa67f5ae78caf65e5741c7f92ee6d4591aad1fb7874bdea78f97ff7a8a5"
+    },
+    "kit/localization/fonts/diagnostic-zh-CN.json": {
+      "source": "sources/shared/55dd4f5cf6f5f8185bda/localization/fonts/diagnostic-zh-CN.json",
+      "sha256": "1085e5374380738bd47b02968bc3e7775d9548cab5b36aa86efbe2415160c5e4"
+    },
+    "kit/localization/diagnostic-full-manifest.json": {
+      "source": "sources/shared/20f3e6deefdd6099162d/localization/diagnostic-full-manifest.json",
+      "sha256": "0a59838fbcb318324925285784d9e8a559136a37694db6725d71f860c474dad8"
+    },
+    "kit/localization/diagnostic-terms.tsv": {
+      "source": "sources/shared/20f3e6deefdd6099162d/localization/diagnostic-terms.tsv",
+      "sha256": "856300a191ad8da43aeb4c532baf0a7a42736be8825eeecb0cf6ac9490e6b9b8"
+    },
+    "kit/localization/diagnostic-full-terms.tsv": {
+      "source": "sources/shared/20f3e6deefdd6099162d/localization/diagnostic-full-terms.tsv",
+      "sha256": "03bd61e16b7adc99ccaf9c1b9594eeb9c795b3ec2c5f7fe717ea4f50cd1a5fdb"
+    }
+  }
 }

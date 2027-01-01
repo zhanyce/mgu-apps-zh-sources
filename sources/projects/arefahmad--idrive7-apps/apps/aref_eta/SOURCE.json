@@ -14,14 +14,14 @@
   "sharedAssets": {
     "apps/aref_carlyrics/art/artwork.js": {
       "source": "sources/projects/arefahmad--idrive7-apps/apps/aref_carlyrics/art/artwork.js",
-      "sha256": "f44962f99ba7b3531d424e8e9a93aea29810e682e4014ed38062221e5b8ba509"
+      "sha256": "87e0e978e945b78de55b4bf4a75cb396254db2f5551c9e32116d7d42b1953926"
     }
   },
   "dependencies": [
     {
       "repo": "arefahmad/idrive7-apps",
-      "commit": "6716d91865e5539d408550381ef1e4d0cd71a913",
-      "sha256": "c3925bd4916ce99f783a7ca92ad691dc3d770d9d9d8c8b03377debe32d4661df",
+      "commit": "884fddc695f260363bf882962db7399a82111411",
+      "sha256": "fe7d638672c6fc6c559d6ee5ac6fa0ef0295e167e3d0426d6c22db7d503cc364",
       "path": "apps/aref_carlyrics/art/artwork.js"
     }
   ]
